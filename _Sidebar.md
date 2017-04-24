@@ -1,5 +1,3 @@
-Welcome to the @cezerin Wiki!
-
 * [Architecture](Architecture.md)
 * [Installation](Installation.md)
 * [Configuration](Configuration.md)

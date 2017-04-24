@@ -1,5 +1,3 @@
-# Installation
-
 - [Ubuntu 16.04](#ubuntu)
 - [Docker](#docker)
 

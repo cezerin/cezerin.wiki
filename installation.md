@@ -124,30 +124,22 @@ db.customers.createIndex({
   'note': 'text',
   'mobile': 'text',
   'full_name': 'text',
-  'tags': 'text',
-  'social_accounts': 'text',
-  'addresses.address1': 'text',
-  'addresses.address2': 'text',
-  'addresses.city': 'text',
-  'addresses.country': 'text',
-  'addresses.state': 'text',
-  'addresses.phone': 'text',
-  'addresses.zip': 'text',
-  'addresses.full_name': 'text',
-  'addresses.company': 'text',
-  'addresses.tax_number': 'text'
+  'tags': 'text'
   }, { default_language: 'english', name: 'textIndex' })
+
+db.orders.createIndex({
+    closed: 1,
+    cancelled: 1,
+    delivered: 1,
+    paid: 1,
+    hold: 1,
+    draft: 1
+  })
 
 db.orders.createIndex({
   'note': 'text',
   'comments': 'text',
   'tags': 'text',
-  'billing_address.address1': 'text',
-  'billing_address.address2': 'text',
-  'billing_address.city': 'text',
-  'billing_address.phone': 'text',
-  'billing_address.full_name': 'text',
-  'billing_address.company': 'text',
   'shipping_address.address1': 'text',
   'shipping_address.address2': 'text',
   'shipping_address.city': 'text',

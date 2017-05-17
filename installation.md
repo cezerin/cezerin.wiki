@@ -101,7 +101,8 @@ db.settings.insert({
   default_shipping_city: '',
   default_product_sorting: 'stock_status,price,position',
   weight_unit: 'kg',
-  length_unit: 'cm'
+  length_unit: 'cm',
+  hide_billing_address: false
 })
 ```
 

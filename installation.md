@@ -111,6 +111,13 @@ db.settings.insert({
 db.products.createIndex({ slug: 1 })
 db.productCategories.createIndex({ slug: 1 })
 db.pages.createIndex({ slug: 1 })
+db.orders.createIndex({ closed: 1 })
+db.orders.createIndex({ cancelled: 1 })
+db.orders.createIndex({ delivered: 1 })
+db.orders.createIndex({ paid: 1 })
+db.orders.createIndex({ hold: 1 })
+db.orders.createIndex({ draft: 1 })
+db.orders.createIndex({ number: 1 })
 
 db.products.createIndex({
   'name': 'text',
@@ -121,31 +128,16 @@ db.products.createIndex({
   }, { default_language: 'english', name: 'textIndex' })
 
 db.customers.createIndex({
-  'note': 'text',
+  'email': 'text',
   'mobile': 'text',
-  'full_name': 'text',
-  'tags': 'text'
+  'full_name': 'text'
   }, { default_language: 'english', name: 'textIndex' })
 
 db.orders.createIndex({
-    closed: 1,
-    cancelled: 1,
-    delivered: 1,
-    paid: 1,
-    hold: 1,
-    draft: 1
-  })
-
-db.orders.createIndex({
-  'note': 'text',
-  'comments': 'text',
-  'tags': 'text',
-  'shipping_address.address1': 'text',
-  'shipping_address.address2': 'text',
-  'shipping_address.city': 'text',
-  'shipping_address.phone': 'text',
+  'email': 'text',
+  'mobile': 'text',
   'shipping_address.full_name': 'text',
-  'shipping_address.company': 'text'
+  'shipping_address.address1': 'text'
   }, { default_language: 'english', name: 'textIndex' })
 ```
 

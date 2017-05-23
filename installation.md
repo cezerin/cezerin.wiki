@@ -61,8 +61,7 @@ db.pages.insertMany([
   {slug: 'login', meta_title: 'Login', enabled: true, is_system: true},
   {slug: 'logout', meta_title: 'Logout', enabled: true, is_system: true},
   {slug: 'register', meta_title: 'Register', enabled: true, is_system: true},
-  {slug: 'forgot-password', meta_title: 'Forgot password', enabled: true, is_system: true},
-  {slug: 'account', meta_title: 'Account', enabled: true, is_system: true},
+  {slug: 'account', meta_title: 'Account', enabled: true, is_system: true}
 ])
 
 db.tokens.insert({
@@ -109,34 +108,35 @@ db.settings.insert({
 #### Add Indexes (MongoDB)
 
 ```js
-db.products.createIndex({ slug: 1 })
-db.productCategories.createIndex({ slug: 1 })
+db.pages.createIndex({ enabled: 1 })
 db.pages.createIndex({ slug: 1 })
-db.orders.createIndex({ closed: 1 })
-db.orders.createIndex({ cancelled: 1 })
-db.orders.createIndex({ delivered: 1 })
-db.orders.createIndex({ paid: 1 })
-db.orders.createIndex({ hold: 1 })
-db.orders.createIndex({ draft: 1 })
-db.orders.createIndex({ number: 1 })
 
+db.productCategories.createIndex({ enabled: 1 })
+db.productCategories.createIndex({ slug: 1 })
+
+db.products.createIndex({ slug: 1 })
+db.products.createIndex({ enabled: 1 })
+db.products.createIndex({ category_id: 1 })
+db.products.createIndex({ sku: 1 })
 db.products.createIndex({
   'name': 'text',
-  'description': 'text',
-  'attributes': 'text',
-  'sku': 'text',
-  'code': 'text'
+  'description': 'text'
   }, { default_language: 'english', name: 'textIndex' })
 
+db.customers.createIndex({ group_id: 1 })
+db.customers.createIndex({ email: 1 })
+db.customers.createIndex({ mobile: 1 })
 db.customers.createIndex({
-  'email': 'text',
-  'mobile': 'text',
-  'full_name': 'text'
+  'full_name': 'text',
+  'addresses.address1': 'text'
   }, { default_language: 'english', name: 'textIndex' })
 
+db.orders.createIndex({ draft: 1 })
+db.orders.createIndex({ number: 1 })
+db.orders.createIndex({ customer_id: 1 })
+db.orders.createIndex({ email: 1 })
+db.orders.createIndex({ mobile: 1 })
 db.orders.createIndex({
-  'email': 'text',
-  'mobile': 'text',
   'shipping_address.full_name': 'text',
   'shipping_address.address1': 'text'
   }, { default_language: 'english', name: 'textIndex' })

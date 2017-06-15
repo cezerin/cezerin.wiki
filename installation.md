@@ -5,9 +5,8 @@
 
 #### Installing NodeJS
 ```shell
-curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
+curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
 sudo apt install -y nodejs
-sudo npm update -g
 ```
 
 #### Installing MongoDB
@@ -18,13 +17,6 @@ sudo apt update
 sudo apt install -y mongodb-org
 sudo systemctl start mongod
 sudo systemctl enable mongod
-```
-
-#### Installing PM2
-```shell
-sudo npm install pm2 -g
-pm2 startup
-sudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/pm2 startup systemd -u ubuntu --hp /home/ubuntu
 ```
 
 #### Installing Project
@@ -43,13 +35,11 @@ open **config/server.js** and change
 ```shell
 npm install
 npm run build
-pm2 start app.json && pm2 save
+npm run start
 ```
 
-#### Installing Nginx
-```shell
-sudo apt install nginx
-```
+Then open <http://localhost:3000> to see your app.
+
 
 #### Add default data (MongoDB)
 ```js
@@ -62,7 +52,7 @@ db.pages.insertMany([
   {slug: 'logout', meta_title: 'Logout', enabled: true, is_system: true},
   {slug: 'register', meta_title: 'Register', enabled: true, is_system: true},
   {slug: 'account', meta_title: 'Account', enabled: true, is_system: true}
-])
+]);
 
 db.tokens.insert({
   is_revoked: false,
@@ -71,7 +61,7 @@ db.tokens.insert({
   name: 'Owner',
   email: 'email@domain.com',
   scopes: ['admin']  
-})
+});
 
 db.emailSettings.insert({
   host: 'smtp.domain.com',
@@ -80,7 +70,7 @@ db.emailSettings.insert({
   pass: '',
   from_name: 'Store',
   from_address: 'email@domain.com'
-})
+});
 
 db.settings.insert({
   domain: 'https://domain.com',
@@ -102,47 +92,46 @@ db.settings.insert({
   weight_unit: 'kg',
   length_unit: 'cm',
   hide_billing_address: false
-})
+});
 ```
 
 #### Add Indexes (MongoDB)
 
 ```js
-db.pages.createIndex({ enabled: 1 })
-db.pages.createIndex({ slug: 1 })
-
-db.productCategories.createIndex({ enabled: 1 })
-db.productCategories.createIndex({ slug: 1 })
-
-db.products.createIndex({ slug: 1 })
-db.products.createIndex({ enabled: 1 })
-db.products.createIndex({ category_id: 1 })
-db.products.createIndex({ sku: 1 })
-db.products.createIndex({'attributes.name' : 1, 'attributes.value' : 1})
+db.pages.createIndex({ enabled: 1 });
+db.pages.createIndex({ slug: 1 });
+db.productCategories.createIndex({ enabled: 1 });
+db.productCategories.createIndex({ slug: 1 });
+db.products.createIndex({ slug: 1 });
+db.products.createIndex({ enabled: 1 });
+db.products.createIndex({ category_id: 1 });
+db.products.createIndex({ sku: 1 });
+db.products.createIndex({'attributes.name' : 1, 'attributes.value' : 1});
 db.products.createIndex({
   'name': 'text',
   'description': 'text'
-  }, { default_language: 'english', name: 'textIndex' })
-
-db.customers.createIndex({ group_id: 1 })
-db.customers.createIndex({ email: 1 })
-db.customers.createIndex({ mobile: 1 })
+}, { default_language: 'english', name: 'textIndex' });
+db.customers.createIndex({ group_id: 1 });
+db.customers.createIndex({ email: 1 });
+db.customers.createIndex({ mobile: 1 });
 db.customers.createIndex({
   'full_name': 'text',
   'addresses.address1': 'text'
-  }, { default_language: 'english', name: 'textIndex' })
-
-db.orders.createIndex({ draft: 1 })
-db.orders.createIndex({ number: 1 })
-db.orders.createIndex({ customer_id: 1 })
-db.orders.createIndex({ email: 1 })
-db.orders.createIndex({ mobile: 1 })
+}, { default_language: 'english', name: 'textIndex' });
+db.orders.createIndex({ draft: 1 });
+db.orders.createIndex({ number: 1 });
+db.orders.createIndex({ customer_id: 1 });
+db.orders.createIndex({ email: 1 });
+db.orders.createIndex({ mobile: 1 });
 db.orders.createIndex({
   'shipping_address.full_name': 'text',
   'shipping_address.address1': 'text'
-  }, { default_language: 'english', name: 'textIndex' })
+}, { default_language: 'english', name: 'textIndex' });
 ```
 
 
 ## <a name="docker"></a>Docker
-*soon*
+```
+docker run --name cezerin cezerin/cezerin
+```
+[More info here](https://github.com/cezerin/docker-cezerin)

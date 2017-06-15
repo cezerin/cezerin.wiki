@@ -1,1 +1,1 @@
-Welcome to the @cezerin/cezerin Wiki!
+Welcome to the Cezerin Wiki!
